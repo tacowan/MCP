@@ -41,6 +41,12 @@ public class BookingRetrievalHandler implements HttpHandler {
         }
 
         String bookingReference = pathParts[pathParts.length - 1];
+        
+        // Validate booking reference (alphanumeric only)
+        if (!bookingReference.matches("^[A-Z0-9]{1,20}$")) {
+            sendResponse(exchange, 400, "{\"error\":\"Invalid booking reference format\"}");
+            return;
+        }
 
         // Return dummy booking data
         Booking booking = generateDummyBooking(bookingReference);

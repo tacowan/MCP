@@ -45,6 +45,17 @@ public class BookingHandler implements HttpHandler {
         try {
             JsonObject jsonRequest = JsonParser.parseString(body).getAsJsonObject();
             
+            // Validate required fields
+            if (!jsonRequest.has("passengerName") || jsonRequest.get("passengerName").isJsonNull()) {
+                throw new IllegalArgumentException("passengerName is required");
+            }
+            if (!jsonRequest.has("passengerEmail") || jsonRequest.get("passengerEmail").isJsonNull()) {
+                throw new IllegalArgumentException("passengerEmail is required");
+            }
+            if (!jsonRequest.has("flightNumber") || jsonRequest.get("flightNumber").isJsonNull()) {
+                throw new IllegalArgumentException("flightNumber is required");
+            }
+            
             String passengerName = jsonRequest.get("passengerName").getAsString();
             String passengerEmail = jsonRequest.get("passengerEmail").getAsString();
             String flightNumber = jsonRequest.get("flightNumber").getAsString();
